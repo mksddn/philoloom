@@ -2,7 +2,7 @@
 
 После вливания PR с `.github/workflows/pages.yml` зайди в **Settings → Pages → Build and deployment** и выбери **GitHub Actions**. При следующем push в `main` (или вручную через Actions → Build and deploy PhiloLoom → Run workflow) GitHub установит зависимости, выполнит `make check` и опубликует `dist/`.
 
-До подключения домена адрес проекта будет: https://mksddn.github.io/philoloom/
+Основной адрес проекта: https://philoloom.ru/. Прежний адрес https://mksddn.github.io/philoloom/ сохраняется как адрес перенаправления GitHub Pages.
 
 ## Свой домен
 
@@ -10,7 +10,7 @@
 2. В **Settings → Pages → Custom domain** сначала добавь домен и сохрани. Рекомендуется предварительно подтвердить владение доменом в GitHub (Settings → Pages → Verify a domain).
 3. Затем в DNS-панели регистратора создай нужные записи:
 
-Для корневого домена (например, `example.com`):
+Для корневого домена `philoloom.ru`:
 
 | Type | Host | Value |
 | --- | --- | --- |

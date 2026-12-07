@@ -154,7 +154,7 @@ def audit(root=ROOT):
     ]
     duplicated = {pid for item in duplicate_titles for pid in item['ids']}
     broken_by_id = Counter(x['source_id'] for x in unresolved)
-    home_url = 'https://mksddn.github.io/philoloom/'
+    home_url = 'https://philoloom.ru/'
     entries, placeholders = [], []
     for pid, row in records.items():
         section, title, body = row['section'], row['title'], row['_body']

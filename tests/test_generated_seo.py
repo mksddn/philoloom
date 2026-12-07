@@ -2,13 +2,14 @@
 import json
 import re
 import unittest
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 from PIL import Image
 
 DIST = Path(__file__).resolve().parents[1] / 'dist'
-BASE = 'https://mksddn.github.io/philoloom/'
+BASE = 'https://philoloom.ru/'
 
 
 class PageInspector(HTMLParser):
@@ -97,6 +98,17 @@ class GeneratedSeoTests(unittest.TestCase):
         parser = PageInspector()
         parser.feed(page.read_text(encoding='utf-8'))
         self.assert_social_image(parser, BASE, 'website')
+        self.assertEqual(parser.canonical, [BASE])
+        self.assertEqual(json.loads(parser.schema[0])['url'], BASE)
+
+    def test_sitemap_and_robots_use_primary_domain(self):
+        ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+        urls = {node.text for node in ET.parse(DIST / 'sitemap.xml').findall('s:url/s:loc', ns)}
+        expected = {BASE} | {BASE + p.parent.relative_to(DIST).as_posix() + '/'
+                             for p in DIST.glob('*/**/index.html')}
+        self.assertEqual(urls, expected)
+        self.assertIn('Sitemap: ' + BASE + 'sitemap.xml',
+                      (DIST / 'robots.txt').read_text(encoding='utf-8').splitlines())
 
     def test_share_card_uses_approved_wordmark(self):
         # The approved SVG is bronze; the old generic font header was white.

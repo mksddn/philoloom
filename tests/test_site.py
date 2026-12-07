@@ -84,7 +84,7 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(all((OUT / address / 'index.html').is_file() for address in self.slugs.values()))
         detail = self.public_page('people/rene-dekart')
         self.assertIn('<base href="../../">', detail)
-        self.assertIn('rel="canonical" href="https://mksddn.github.io/philoloom/people/rene-dekart/"', detail)
+        self.assertIn('rel="canonical" href="https://philoloom.ru/people/rene-dekart/"', detail)
         self.assertFalse((OUT / 'people/rene-dekart.html').exists())
         sitemap = (OUT / 'sitemap.xml').read_text()
         self.assertIn('/people/rene-dekart/', sitemap)

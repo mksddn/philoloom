@@ -5,7 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
-const base = 'https://mksddn.github.io/philoloom/';
+const base = 'https://philoloom.ru/';
 
 function allPages(root, prefix = '') {
   const result = [];

@@ -14,7 +14,7 @@ const {chromium} = require('playwright');
     while (cursor < slugs.length) {
       const slug = slugs[cursor++];
       try {
-        const response = await page.goto('https://mksddn.github.io/philoloom/people/' + slug + '/',
+        const response = await page.goto('https://philoloom.ru/people/' + slug + '/',
           {waitUntil: 'domcontentloaded', timeout: 25000});
         if (response?.status() !== 200) throw new Error('Page HTTP ' + (response?.status() ?? 'unavailable'));
         const portrait = page.locator('img.person-portrait-image').first();

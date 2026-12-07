@@ -15,7 +15,7 @@ from social_images import render_social_image
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / 'content' / 'knowledge'
 OUT = ROOT / 'dist'
-SITE_URL = 'https://mksddn.github.io/philoloom/'
+SITE_URL = 'https://philoloom.ru/'
 GROUPS = [('Темы', 'Темы'), ('История философии', 'История философии'),
           ('Цитаты', 'Цитаты'), ('Личности', 'Личности')]
 # Retain non-public homework metadata for direct article URLs, but no public section.

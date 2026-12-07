@@ -2,7 +2,7 @@
 
 **Philoloom** — независимый авторский проект: интерактивный справочник, объединяющий философские темы, мыслителей, исторические периоды и цитаты через проверяемые смысловые связи.
 
-[Открыть атлас](https://mksddn.github.io/philoloom/) · [Сообщить об ошибке](https://github.com/mksddn/philoloom/issues) · [Предложить изменение](CONTRIBUTING.md)
+[Открыть атлас](https://philoloom.ru/) · [Сообщить об ошибке](https://github.com/mksddn/philoloom/issues) · [Предложить изменение](CONTRIBUTING.md)
 
 ## О проекте
 
